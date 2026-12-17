@@ -1,0 +1,17 @@
+# Glossary for the transcript annotator (tools/fathom-connector/annotate.py).
+# Copy this file to glossary.txt and edit. Transcription engines mangle names;
+# list the wrong forms on the left and the right form on the right.
+# "## global" applies to every scope. "## scope: <slug>" applies to one scope only.
+# The raw capture is never changed; the annotator writes a derived file next to it.
+
+## global
+
+| Heard as | Canonical |
+|---|---|
+| acme corp, acmee corp | Acme Corp |
+
+## scope: work
+
+| Heard as | Canonical |
+|---|---|
+| project atlas, project atlis | Project Atlas |

@@ -1,0 +1,43 @@
+{
+  "operator": {
+    "name": "Your Name",
+    "speaker_label": "YOU",
+    "own_emails": ["you@example.com"],
+    "own_domains": ["gmail.com"]
+  },
+  "default_scope": "personal",
+  "scopes": {
+    "work": {
+      "namespace": "personal-operator",
+      "domains": ["example-employer.com"],
+      "hints": ["project atlas"]
+    },
+    "personal": {
+      "namespace": "personal-operator",
+      "domains": [],
+      "hints": []
+    }
+  },
+  "fathom": {
+    "enabled": true,
+    "lookback_days": 14
+  },
+  "email": {
+    "enabled": true,
+    "gws_config_dirs": ["~/.config/gws/primary"],
+    "settle_hours": 6,
+    "first_lookback_days": 14
+  },
+  "wispr": {
+    "enabled": true,
+    "meetings_dir": "~/Library/Application Support/Wispr Flow/meetings",
+    "hold_hours": 6,
+    "min_utterances": 20,
+    "file_since": null
+  },
+  "calendar": {
+    "gws_config_dirs": []
+  },
+  "glossary_path": "tools/intake-run/glossary.txt",
+  "auto_commit": true
+}

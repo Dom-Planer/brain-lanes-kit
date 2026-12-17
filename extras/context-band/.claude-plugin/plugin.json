@@ -1,0 +1,1 @@
+{ "name": "context-band", "version": "0.1.0", "description": "Context usage band above the prompt (tokens / context window and %)", "types": "./types/index.d.ts" }

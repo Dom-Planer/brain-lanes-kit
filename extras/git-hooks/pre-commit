@@ -1,0 +1,30 @@
+#!/bin/bash
+# Commit guard: blocks a commit that adds a secret or a password export. Never prints the secret itself.
+# It is switched on by /sync (it points git at this folder of hooks). Do not bypass it: if it blocks you,
+# follow the steps it prints.
+set -u
+bad=0
+files="$(git diff --cached --name-only --diff-filter=ACM)"
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  case "$f" in
+    .env|*/.env|*.env|*.pem|*.p12|*.key|*id_rsa*|*id_ed25519*|*"Chrome Passwords"*|*passwords*.csv|*Passwords*.csv)
+      echo "BLOCKED: $f looks like a secret or a password export. Do not commit it." >&2; bad=1;;
+  esac
+done <<< "$files"
+patterns='-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|(^|[^A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|xox[baprs]-[A-Za-z0-9-]{10,}|pat[A-Za-z0-9]{14}\.[a-f0-9]{40,}|AIza[0-9A-Za-z_-]{35}|(api[_-]?key|token|secret|passw(or)?d)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9_./+-]{20,}'
+hits="$(git diff --cached -U0 --diff-filter=ACM | grep -E '^\+[^+]' | grep -v 'op://' | grep -i -E -e "$patterns" | wc -l | tr -d ' ')"
+if [ "${hits:-0}" -gt 0 ]; then
+  echo "BLOCKED: the staged changes contain something that looks like an API key, token or password." >&2
+  echo "Find it with: git diff --cached | grep -n -i -E 'key|token|secret|password'" >&2
+  bad=1
+fi
+if [ "$bad" = 1 ]; then
+  cat >&2 <<'MSG'
+What to do: take the value out of the file. Save it with /save-secret (Keychain or 1Password) and write only
+a reference such as op://Agents/Shop/credential. If a real secret was ever pasted into chat or a commit,
+revoke it at the provider and make a new one. Then commit again.
+MSG
+  exit 1
+fi
+exit 0
