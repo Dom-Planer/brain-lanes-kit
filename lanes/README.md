@@ -27,6 +27,23 @@ proposes the lanes and hands you one kickoff prompt per lane. In Codex, say:
 - A new area of work that fits no lane: tell the Brain lane, it adds a lane from
   `lanes/_template/`.
 
+## Five questions, one set of boards
+
+Every task is one row on one lane's `BOARD.md`: what done looks like, who owns it (you, the
+agent, or someone else), what blocks it, the next step, and proof once done. Ask any lane
+agent, or the Brain lane for all lanes at once:
+
+| Ask | Answer comes from |
+|---|---|
+| What needs me? | "Needs you" rows |
+| What are we waiting for? | "Waiting on others" rows |
+| What is AI working on? | "I'm on it" rows |
+| What are all my open tasks? | Every open row, grouped by lane and workstream |
+| What should I do today? | At most 3 "Needs you" rows: deadlines first, then what unblocks the most |
+
+The Brain lane reads every `lanes/*/BOARD.md` for the all-lanes answers; it does not copy rows
+into its own board.
+
 ## Name and pin
 
 Every lane session carries the lane's name, `<emoji> <Area> · <Focus>`, and is pinned,
