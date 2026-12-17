@@ -20,7 +20,7 @@ inside `lanes/<slug>/`.
 
 ## 1. Find the lane
 
-`ls lanes/*/LANE.md` and pick this session's lane (the argument or the session name says
+`ls lanes/*/LANE.md` (skip `lanes/_template/`) and pick this session's lane (the argument or the session name says
 which). First thing in any lane session: if the session does not yet carry the lane's
 session name and pin, set them (see `lanes/README.md`, "Name and pin"). No card for this
 lane: stop and tell the operator to run /setup-lanes or to give the lane's sources and
@@ -29,7 +29,9 @@ people.
 ## 2. Sweep (read-only)
 
 Go through "Where things arrive" on the card, in order: chats, inboxes, dashboards, app
-output, files, call notes in `intake/`. Per source note the newest item, who it is from
+output, files, call notes in `intake/`. Public web pages listed there are read with a
+read-only fetch; a page that loads its content by script needs the browser, so never call it
+empty from a plain fetch alone. Per source note the newest item, who it is from
 and when. Never send, reply, react, mark as read, change a setting or change a price. A
 source you could not read goes under "Could not read" with the reason. Never say "all
 clear" over a source you did not read.

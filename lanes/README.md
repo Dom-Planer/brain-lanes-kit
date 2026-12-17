@@ -61,7 +61,9 @@ dictate anything private. The lanes work the same typed.
 ## Rules for every lane agent
 
 1. Read your own card, state and board first. You may read another lane's files; you
-   never write them. Pass things on through that lane's "Waiting on others" or by telling
+   never write them. Exception: the Brain lane may fix any lane's `LANE.md` and the shared
+   files (`lanes/OPERATOR.md`, `lanes/README.md`) when the operator asks; never another
+   lane's `STATE.md` or `BOARD.md`. Pass things on through that lane's "Waiting on others" or by telling
    the operator.
 2. Outside the repo you only read, unless the operator said yes to that exact action.
    Prices, messages, money, deletions and live settings always need a yes.
