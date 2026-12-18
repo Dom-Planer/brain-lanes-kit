@@ -99,6 +99,11 @@ it is not, and record why a skimmed phase was thin.
 - **Do not solve during the interview.** No recommendations, no tool suggestions, no
   architecture talk until the interview is closed. The interview gathers; the
   recommendation stage maps.
+- **Money only in private.** Ask about income and prices only when the person is alone with
+  you. If someone else is on a call with them (a helper, a screen share), skip the money
+  questions, note them as open, and ask again in a later session.
+- **A recorded conversation counts.** If the person already talked it through on a recorded
+  call, read the transcript or notes first and ask only what is still missing.
 - **Keep the sentence that names the whole problem.** Founders often hand you their own
   diagnosis in one line ("everything recurring and boring gets done late"). Capture it
   verbatim; it anchors the playback the recommendation set opens with.

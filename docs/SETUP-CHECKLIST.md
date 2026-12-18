@@ -1,6 +1,7 @@
 # Setup checklist (in this order)
 
 Tick each one. Each guide says what you do yourself and what your agent does.
+First, the day before: `docs/BEFORE-THE-SETUP.md` (developer tools, Sonnet, zip by email).
 
 | # | What | Guide | Minutes |
 |---|---|---|---|
